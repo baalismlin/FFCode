@@ -17,15 +17,23 @@ import java.time.Instant;
 
 public class DefaultAgentRuntime implements AgentRuntime {
 
-  private Planner planner;
+  private final Planner planner;
 
-  private ToolExecutor toolExecutor;
+  private final ToolExecutor toolExecutor;
 
-  private Workspace workspace;
+  private final Workspace workspace;
 
-  private ContextBuilder contextBuilder;
+  private final ContextBuilder contextBuilder;
 
-  private Memory memory;
+  private final Memory memory;
+
+  public DefaultAgentRuntime(Planner planner, ToolExecutor toolExecutor, Workspace workspace, ContextBuilder contextBuilder, Memory memory) {
+    this.planner = planner;
+    this.toolExecutor = toolExecutor;
+    this.workspace = workspace;
+    this.contextBuilder = contextBuilder;
+    this.memory = memory;
+  }
 
   @Override
   public void run(String task) {
