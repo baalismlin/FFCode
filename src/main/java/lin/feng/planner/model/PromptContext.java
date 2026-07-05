@@ -1,7 +1,7 @@
-package lin.feng.planner;
+package lin.feng.planner.model;
 
-import lin.feng.llm.Message;
-import lin.feng.tool.ToolSpec;
+import lin.feng.llm.model.Message;
+import lin.feng.tool.model.ToolSpec;
 
 import java.util.List;
 

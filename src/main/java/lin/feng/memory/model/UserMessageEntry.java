@@ -1,10 +1,12 @@
-package lin.feng.memory.entry;
+package lin.feng.memory.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lin.feng.memory.MemoryEntry;
 
 import java.time.Instant;
 
 public record UserMessageEntry(
+    @JsonIgnore
     Instant timestamp,
     String content
 ) implements MemoryEntry {

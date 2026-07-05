@@ -1,13 +1,19 @@
-package lin.feng.runtime;
+package lin.feng.runtime.impl;
 
 import lin.feng.memory.Memory;
+import lin.feng.memory.model.ToolCallEntry;
+import lin.feng.memory.model.ToolResultEntry;
+import lin.feng.memory.model.UserMessageEntry;
 import lin.feng.planner.ContextBuilder;
-import lin.feng.planner.PlanResult;
+import lin.feng.planner.model.PlanResult;
 import lin.feng.planner.Planner;
-import lin.feng.planner.PromptContext;
+import lin.feng.planner.model.PromptContext;
+import lin.feng.runtime.AgentRuntime;
 import lin.feng.tool.ToolExecutor;
-import lin.feng.tool.ToolResult;
+import lin.feng.tool.model.ToolResult;
 import lin.feng.workspace.Workspace;
+
+import java.time.Instant;
 
 public class DefaultAgentRuntime implements AgentRuntime {
 
@@ -24,6 +30,7 @@ public class DefaultAgentRuntime implements AgentRuntime {
   @Override
   public void run(String task) {
 
+    memory.append(new UserMessageEntry(Instant.now(), task));
 
     while(true){
 
@@ -36,11 +43,12 @@ public class DefaultAgentRuntime implements AgentRuntime {
       }
 
       for(var toolCall : planResult.toolCalls()){
+        memory.append(new ToolCallEntry(Instant.now(), toolCall.toolName(), toolCall.arguments()));
 
-        ToolResult result =
+        ToolResult toolResult =
             toolExecutor.execute(toolCall);
 
-        planner.observe(result);
+        memory.append(new ToolResultEntry(Instant.now(), toolCall.toolName(), toolResult.success(), toolResult.content(), toolResult.duration()));
       }
     }
 

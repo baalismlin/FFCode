@@ -1,4 +1,4 @@
-package lin.feng.llm;
+package lin.feng.llm.model;
 
 public record Message(
     Role role,

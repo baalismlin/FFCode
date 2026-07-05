@@ -5,11 +5,10 @@ import lin.feng.llm.model.Role;
 import lin.feng.memory.MemoryEntry;
 import lin.feng.memory.MemoryEntryMapper;
 import lin.feng.memory.model.AssistantMessageEntry;
-import lin.feng.memory.model.UserMessageEntry;
 
 import java.util.List;
 
-public class AssistantMessageMemoryEntryMapper implements MemoryEntryMapper {
+public class AssistantMessageEntryMapper implements MemoryEntryMapper {
   @Override
   public List<Message> map(MemoryEntry memoryEntry) {
     AssistantMessageEntry assistantMessageEntry = (AssistantMessageEntry) memoryEntry;

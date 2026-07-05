@@ -1,4 +1,4 @@
-package lin.feng.tool;
+package lin.feng.tool.model;
 
 public record ToolSpec(
     String name,

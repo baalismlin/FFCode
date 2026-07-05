@@ -8,7 +8,7 @@ import lin.feng.memory.model.UserMessageEntry;
 
 import java.util.List;
 
-public class UserMessageMemoryEntryMapper implements MemoryEntryMapper {
+public class UserMessageEntryMapper implements MemoryEntryMapper {
   @Override
   public List<Message> map(MemoryEntry memoryEntry) {
     UserMessageEntry userMessageEntry = (UserMessageEntry) memoryEntry;

@@ -1,4 +1,6 @@
-package lin.feng.llm;
+package lin.feng.llm.model;
 
-public record LLMResponse() {
+public record LLMResponse(
+    String content
+) {
 }

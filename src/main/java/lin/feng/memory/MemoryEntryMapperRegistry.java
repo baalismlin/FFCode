@@ -1,7 +1,6 @@
-package lin.feng.memory.mapper;
+package lin.feng.memory;
 
-import lin.feng.llm.Message;
-import lin.feng.memory.entry.MemoryEntry;
+import lin.feng.llm.model.Message;
 
 import java.util.List;
 

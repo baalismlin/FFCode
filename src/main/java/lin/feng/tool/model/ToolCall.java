@@ -1,4 +1,4 @@
-package lin.feng.tool;
+package lin.feng.tool.model;
 
 import tools.jackson.databind.JsonNode;
 

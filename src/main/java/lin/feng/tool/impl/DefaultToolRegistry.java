@@ -1,11 +1,18 @@
-package lin.feng.tool;
+package lin.feng.tool.impl;
+
+import lin.feng.tool.Tool;
+import lin.feng.tool.ToolRegistry;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 public class DefaultToolRegistry implements ToolRegistry {
-  private Map<String, Tool> tools;
+  private final Map<String, Tool> tools;
+
+  public DefaultToolRegistry(Map<String, Tool> tools) {
+    this.tools = tools;
+  }
 
   @Override
   public void register(Tool tool) {
@@ -15,10 +22,8 @@ public class DefaultToolRegistry implements ToolRegistry {
 
   @Override
   public Tool get(String toolName) {
-    Objects.requireNonNull(toolName);
-    Tool tool = tools.get(toolName);
-    Objects.requireNonNull(tool);
-    return tool;
+    Tool tool = tools.get(Objects.requireNonNull(toolName));
+    return Objects.requireNonNull(tool);
   }
 
   @Override

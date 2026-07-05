@@ -1,4 +1,8 @@
 package lin.feng.tool.model;
 
-public record ToolContext() {
+import lin.feng.workspace.Workspace;
+
+public record ToolContext(
+    Workspace workspace
+) {
 }
